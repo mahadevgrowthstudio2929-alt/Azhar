@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+
+<title>AZHAR DUBAI | Cricket Insights</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#050914;
+--card:#0b1425;
+--blue:#278bff;
+--light:#70baff;
+--white:#f3f7ff;
+--muted:#879bb8;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+height:100dvh;
+overflow:hidden;
+}
+
+body{
+background:var(--bg);
+color:var(--white);
+font-family:'Inter',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:350px;
+height:350px;
+top:-170px;
+left:50%;
+transform:translateX(-50%);
+background:radial-gradient(circle,rgba(39,139,255,.20),transparent 70%);
+pointer-events:none;
+}
+
+body::after{
+content:"";
+position:absolute;
+width:280px;
+height:280px;
+bottom:-170px;
+right:-100px;
+background:radial-gradient(circle,rgba(39,139,255,.12),transparent 70%);
+pointer-events:none;
+}
+
+.container{
+width:100%;
+max-width:430px;
+height:100%;
+height:100dvh;
+padding:
+max(12px,env(safe-area-inset-top))
+21px
+max(12px,env(safe-area-inset-bottom));
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+.card{
+width:100%;
+padding:23px 17px 18px;
+border-radius:23px;
+background:linear-gradient(150deg,#101d34,#080f1e 65%);
+border:1px solid rgba(80,155,255,.25);
+box-shadow:
+0 15px 55px rgba(0,0,0,.45),
+0 0 35px rgba(39,139,255,.08),
+inset 0 1px rgba(255,255,255,.05);
+}
+
+.top-label{
+display:inline-flex;
+align-items:center;
+gap:7px;
+padding:7px 13px;
+border:1px solid rgba(76,157,255,.25);
+background:rgba(39,139,255,.09);
+border-radius:30px;
+font-size:9px;
+font-weight:800;
+letter-spacing:1.7px;
+color:var(--light);
+margin-bottom:18px;
+}
+
+.live-dot{
+width:6px;
+height:6px;
+border-radius:50%;
+background:#4da4ff;
+box-shadow:0 0 10px #278bff;
+animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+50%{opacity:.3;}
+}
+
+.logo-wrap{
+position:relative;
+width:clamp(78px,11dvh,105px);
+height:clamp(78px,11dvh,105px);
+margin:0 auto 14px;
+}
+
+.logo-wrap::before{
+content:"";
+position:absolute;
+inset:-6px;
+border-radius:50%;
+background:conic-gradient(
+#278bff,
+transparent,
+#8bc7ff,
+transparent,
+#278bff
+);
+animation:rotate 7s linear infinite;
+}
+
+.logo-wrap::after{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:50%;
+background:var(--card);
+}
+
+.logo{
+position:relative;
+z-index:2;
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #254e80;
+background:#101c30;
+box-shadow:0 0 25px rgba(39,139,255,.22);
+}
+
+@keyframes rotate{
+to{transform:rotate(360deg);}
+}
+
+.brand-small{
+font-size:9px;
+font-weight:800;
+letter-spacing:3px;
+color:var(--light);
+margin-bottom:7px;
+}
+
+h1{
+font-family:'Cinzel',serif;
+font-size:clamp(30px,9vw,42px);
+font-weight:900;
+line-height:1.15;
+letter-spacing:1px;
+white-space:nowrap;
+text-shadow:0 0 25px rgba(39,139,255,.2);
+}
+
+h1 em{
+font-style:normal;
+color:#55aaff;
+}
+
+.subtitle{
+font-size:10px;
+font-weight:500;
+color:var(--muted);
+margin:9px auto 0;
+line-height:1.6;
+max-width:275px;
+}
+
+.divider{
+display:flex;
+align-items:center;
+gap:10px;
+margin:19px 0 14px;
+color:#78a8dc;
+font-size:9px;
+letter-spacing:2px;
+font-weight:800;
+}
+
+.divider::before,
+.divider::after{
+content:"";
+height:1px;
+flex:1;
+background:linear-gradient(90deg,transparent,#315b8d);
+}
+
+.divider::after{
+transform:rotate(180deg);
+}
+
+.features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+}
+
+.feature{
+background:linear-gradient(145deg,#142744,#0b172a);
+border:1px solid rgba(80,155,255,.16);
+border-radius:11px;
+padding:12px 5px;
+}
+
+.feature-icon{
+font-size:17px;
+margin-bottom:5px;
+}
+
+.feature-title{
+font-size:10px;
+font-weight:800;
+color:#eaf4ff;
+}
+
+.feature-desc{
+font-size:8px;
+color:var(--muted);
+line-height:1.4;
+margin-top:4px;
+}
+
+.cta-area{
+margin-top:19px;
+}
+
+.cta-heading{
+font-family:'Cinzel',serif;
+font-size:16px;
+font-weight:800;
+letter-spacing:.5px;
+}
+
+.cta-sub{
+font-size:9px;
+color:var(--muted);
+margin:6px 0 13px;
+}
+
+.join-btn{
+display:block;
+width:100%;
+min-height:51px;
+border:1px solid rgba(160,210,255,.4);
+border-radius:11px;
+background:linear-gradient(110deg,#1265d8,#278bff,#65b7ff);
+color:#fff;
+font-family:'Inter',sans-serif;
+font-size:12px;
+font-weight:900;
+letter-spacing:1px;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+box-shadow:
+0 6px 25px rgba(39,139,255,.25),
+inset 0 1px rgba(255,255,255,.3);
+animation:glow 3s infinite;
+}
+
+.join-btn:active{
+transform:scale(.97);
+}
+
+@keyframes glow{
+50%{
+box-shadow:0 6px 32px rgba(39,139,255,.48);
+}
+}
+
+.secure-note{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:6px;
+margin-top:11px;
+font-size:8px;
+color:#91a9c9;
+font-weight:700;
+letter-spacing:.5px;
+}
+
+.secure-dot{
+width:5px;
+height:5px;
+border-radius:50%;
+background:#56aaff;
+}
+
+.footer{
+margin-top:16px;
+font-size:8px;
+color:#647994;
+line-height:1.6;
+}
+
+.footer strong{
+display:block;
+font-size:9px;
+color:#91bce9;
+letter-spacing:1.5px;
+margin-bottom:4px;
+}
+
+@media(max-height:690px){
+
+.card{
+padding:16px 14px 13px;
+}
+
+.top-label{
+margin-bottom:11px;
+}
+
+.logo-wrap{
+width:68px;
+height:68px;
+margin-bottom:9px;
+}
+
+h1{
+font-size:32px;
+}
+
+.subtitle{
+margin-top:6px;
+}
+
+.divider{
+margin:12px 0 10px;
+}
+
+.feature{
+padding:9px 4px;
+}
+
+.feature-icon{
+font-size:15px;
+margin-bottom:3px;
+}
+
+.cta-area{
+margin-top:12px;
+}
+
+.cta-sub{
+margin:4px 0 9px;
+}
+
+.join-btn{
+min-height:46px;
+}
+
+.secure-note{
+margin-top:8px;
+}
+
+.footer{
+margin-top:10px;
+}
+
+}
+
+@media(max-height:560px){
+
+.logo-wrap{
+width:50px;
+height:50px;
+}
+
+.top-label{
+margin-bottom:7px;
+}
+
+.feature-desc{
+display:none;
+}
+
+.feature{
+padding:7px 4px;
+}
+
+.divider{
+margin:8px 0;
+}
+
+.cta-area{
+margin-top:9px;
+}
+
+.footer{
+margin-top:7px;
+}
+
+}
+
+@media(min-width:600px){
+
+body{
+background:#030711;
+}
+
+.container{
+max-width:430px;
+}
+
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+<main class="container">
+
+<section class="card">
+
+<div class="top-label">
+<div class="live-dot"></div>
+CRICKET INSIGHTS HUB
+</div>
+
+<div class="logo-wrap">
+<img src="logo.png" class="logo" alt="Azhar Dubai Logo">
+</div>
+
+<div class="brand-small">
+THE ROYAL CRICKET EXPERIENCE
+</div>
+
+<h1>
+AZHAR <em>DUBAI</em>
+</h1>
+
+<p class="subtitle">
+Your dedicated destination for cricket insights,
+match reports & informed trading discussions.
+</p>
+
+<div class="divider">
+WHAT'S INSIDE
+</div>
+
+<section class="features">
+
+<div class="feature">
+<div class="feature-icon">🏏</div>
+<div class="feature-title">Match Reports</div>
+<div class="feature-desc">
+Detailed cricket insights & breakdowns
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">📊</div>
+<div class="feature-title">Trading Insights</div>
+<div class="feature-desc">
+Analysis-driven market discussions
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">⚡</div>
+<div class="feature-title">Live Updates</div>
+<div class="feature-desc">
+Timely cricket match developments
+</div>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🎯</div>
+<div class="feature-title">Expert Analysis</div>
+<div class="feature-desc">
+Structured reports & viewpoints
+</div>
+</div>
+
+</section>
+
+<section class="cta-area">
+
+<div class="cta-heading">
+ENTER THE AZHAR DUBAI CLUB
+</div>
+
+<p class="cta-sub">
+Connect with our cricket insights community.
+</p>
+
+<button
+type="button"
+class="join-btn"
+onclick="window.open('https://t.me/+zknahFbE6ddmMzI1','_blank','noopener,noreferrer')">
+JOIN AZHAR DUBAI →
+</button>
+
+<div class="secure-note">
+<div class="secure-dot"></div>
+ONE CLICK TO ACCESS THE COMMUNITY
+</div>
+
+</section>
+
+<footer class="footer">
+
+<strong>AZHAR DUBAI</strong>
+
+Cricket analysis and reports are informational.
+No outcome or financial return is guaranteed.
+
+</footer>
+
+</section>
+
+</main>
+
+</body>
+</html>
